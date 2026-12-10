@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | PCStudies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <div class="login-card">
+            <h1>PCStudies</h1>
+            <h2>Administrator Login</h2>
+            <p>Sign in to manage study materials.</p>
+
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter admin email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+            </form>
+
+            <p id="loginMessage" role="status"></p>
+
+            <a href="index.html">Back to Home</a>
+        </div>
+    </main>
+
+    <script type="module">
+        import { auth } from "./firebase.js";
+        import {
+            signInWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const loginForm = document.getElementById("loginForm");
+        const loginMessage = document.getElementById("loginMessage");
+        const loginButton = document.getElementById("loginButton");
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginButton.disabled = true;
+            loginMessage.textContent = "Signing in...";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+
+                loginMessage.textContent = "Login successful. Opening dashboard...";
+
+                window.location.href = "admin.html";
+
+            } catch (error) {
+                console.error("Login error:", error.code);
+
+                loginMessage.textContent =
+                    "Login unsuccessful. Check your email and password.";
+
+            } finally {
+                loginButton.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>

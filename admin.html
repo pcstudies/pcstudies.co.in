@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | PCStudies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PCStudies Admin</div>
+        <ul class="nav-links">
+            <li><a href="index.html">View Website</a></li>
+            <li><a href="materials.html">Study Materials</a></li>
+        </ul>
+    </nav>
+
+    <main class="admin-container">
+
+        <header class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <p>Manage PCStudies educational content.</p>
+        </header>
+
+        <section class="admin-stats">
+            <div class="admin-stat">
+                <h2>01</h2>
+                <p>Dashboard</p>
+            </div>
+            <div class="admin-stat">
+                <h2>PDF</h2>
+                <p>Study Materials</p>
+            </div>
+            <div class="admin-stat">
+                <h2>MCQ</h2>
+                <p>Online Tests</p>
+            </div>
+        </section>
+
+        <section class="admin-form-section">
+            <h2>Add Study Material</h2>
+
+            <form id="materialForm">
+
+                <label for="materialName">Material Name</label>
+                <input type="text" id="materialName"
+                    placeholder="Example: Class 10 Mathematics"
+                    required>
+
+                <label for="materialCategory">Category</label>
+                <select id="materialCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="School Education">School Education</option>
+                    <option value="Competitive Exams">Competitive Exams</option>
+                    <option value="College Studies">College Studies</option>
+                </select>
+
+                <label for="materialSubject">Subject</label>
+                <input type="text" id="materialSubject"
+                    placeholder="Example: Mathematics" required>
+
+                <label for="materialFile">Select PDF File</label>
+                <input type="file" id="materialFile"
+                    accept=".pdf,application/pdf" required>
+
+                <button type="submit" class="admin-submit">
+                    Add Material to Preview
+                </button>
+
+            </form>
+
+            <p id="adminMessage" aria-live="polite"></p>
+        </section>
+
+        <section class="admin-list-section">
+            <h2>Material Preview</h2>
+            <div id="adminMaterialList">
+                <p>No materials added in this session yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

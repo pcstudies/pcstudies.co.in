@@ -158,3 +158,52 @@ if (materialSearch) {
 if (categoryFilter) {
     categoryFilter.addEventListener("change", filterMaterials);
 }
+
+// PCSTUDIES ADMIN DASHBOARD DEMO
+
+const materialForm = document.getElementById("materialForm");
+
+if (materialForm) {
+    materialForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("materialName").value.trim();
+        const category = document.getElementById("materialCategory").value;
+        const subject = document.getElementById("materialSubject").value.trim();
+        const file = document.getElementById("materialFile").files[0];
+
+        const message = document.getElementById("adminMessage");
+        const list = document.getElementById("adminMaterialList");
+
+        if (!file || file.type !== "application/pdf" ||
+            !file.name.toLowerCase().endsWith(".pdf")) {
+            message.textContent = "Please select a valid PDF file.";
+            return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "admin-preview-card";
+
+        const title = document.createElement("h3");
+        title.textContent = name;
+
+        const details = document.createElement("p");
+        details.textContent = category + " | " + subject;
+
+        const filename = document.createElement("p");
+        filename.textContent = "Selected file: " + file.name;
+
+        card.append(title, details, filename);
+
+        if (list.querySelector("p")) {
+            list.innerHTML = "";
+        }
+
+        list.appendChild(card);
+
+        message.textContent =
+            "Material added to this page's preview. It has not been uploaded or saved online.";
+
+        materialForm.reset();
+    });
+}

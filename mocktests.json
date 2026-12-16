@@ -1,0 +1,107 @@
+{
+  "siteName": "PCStudies",
+  "domain": "https://pcstudies.co.in",
+  "subscription": {
+    "planName": "PCStudies Contest Pass (1 Month)",
+    "regularPriceINR": 99,
+    "offerPriceINR": 29,
+    "currency": "INR",
+    "durationDays": 30,
+    "freeMcqLimit": 20,
+    "contestMcqLimit": 30,
+    "loginRequired": true
+  },
+  "exams": ["TSPSC", "APPSC", "UPSC", "SSC", "Banking"],
+  "subjects": [
+    {
+      "id": "indian-polity",
+      "subject": "Indian Polity & Constitution",
+      "exams": ["TSPSC", "APPSC", "UPSC", "SSC"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/indian-polity.json"
+    },
+    {
+      "id": "indian-history",
+      "subject": "Indian History & Freedom Movement",
+      "exams": ["TSPSC", "APPSC", "UPSC", "SSC"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/indian-history.json"
+    },
+    {
+      "id": "indian-geography",
+      "subject": "Indian & World Geography",
+      "exams": ["TSPSC", "APPSC", "UPSC", "SSC"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/indian-geography.json"
+    },
+    {
+      "id": "indian-economy",
+      "subject": "Indian Economy & Budget",
+      "exams": ["TSPSC", "APPSC", "UPSC", "Banking"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/indian-economy.json"
+    },
+    {
+      "id": "general-science",
+      "subject": "General Science (Physics, Chemistry & Biology)",
+      "exams": ["TSPSC", "APPSC", "UPSC", "SSC"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/general-science.json"
+    },
+    {
+      "id": "telangana-ap-gk",
+      "subject": "Telangana & AP State GK",
+      "exams": ["TSPSC", "APPSC"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/telangana-ap-gk.json"
+    },
+    {
+      "id": "aptitude-reasoning",
+      "subject": "Quantitative Aptitude & Reasoning",
+      "exams": ["TSPSC", "APPSC", "SSC", "Banking"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/aptitude-reasoning.json"
+    },
+    {
+      "id": "environment-current-affairs",
+      "subject": "Environment, Ecology & Disaster Management",
+      "exams": ["TSPSC", "APPSC", "UPSC"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/environment-current-affairs.json"
+    },
+    {
+      "id": "banking-financial-awareness",
+      "subject": "Banking Awareness & Financial GK",
+      "exams": ["Banking", "SSC"],
+      "freeCount": 20,
+      "contestCount": 30,
+      "freeMinutes": 20,
+      "contestMinutes": 30,
+      "dataUrl": "data/mocktests/banking-financial-awareness.json"
+    }
+  ]
+}

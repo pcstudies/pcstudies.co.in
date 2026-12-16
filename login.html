@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login | PCStudies</title>
+    <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="style.css">
-
     <style>
         .login-message {
             margin-top: 15px;
@@ -16,217 +15,119 @@
             font-size: 14px;
             overflow-wrap: anywhere;
         }
-
-        .login-message.error {
-            background: #fde8e8;
-            color: #b42318;
-        }
-
-        .login-message.success {
-            background: #e6f4ea;
-            color: #137333;
-        }
-
-        .login-message.info {
-            background: #e8f0fe;
-            color: #174ea6;
-        }
-
-        #loginButton:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+        .login-message.error { background: #fde8e8; color: #b42318; }
+        .login-message.success { background: #e6f4ea; color: #137333; }
+        .login-message.info { background: #e8f0fe; color: #174ea6; }
     </style>
 </head>
-
 <body>
+    <main class="login-container">
+        <div class="login-card">
+            <h1>PCStudies</h1>
+            <h2>Administrator Login</h2>
+            <p>Sign in to manage study materials and daily content.</p>
 
-<main class="login-container">
-    <div class="login-card">
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter admin email" autocomplete="username" required>
 
-        <h1>PCStudies</h1>
-        <h2>Administrator Login</h2>
-        <p>Sign in to manage study materials.</p>
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
 
-        <form id="loginForm">
+                <button type="submit" id="loginButton" disabled>Loading Login...</button>
+            </form>
 
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter admin email"
-                autocomplete="username"
-                required
-            >
+            <p id="loginMessage" class="login-message info" role="status" aria-live="polite">
+                Checking PCStudies authentication...
+            </p>
 
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter password"
-                autocomplete="current-password"
-                required
-            >
+            <a href="admin.html">Open Local Content Workbench →</a>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </main>
 
-            <button type="submit" id="loginButton" disabled>
-                Loading Login...
-            </button>
+    <script type="module">
+        import { auth, isFirebaseConfigured } from "./firebase.js";
+        import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-        </form>
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const loginButton = document.getElementById("loginButton");
+        const loginMessage = document.getElementById("loginMessage");
 
-        <p
-            id="loginMessage"
-            class="login-message info"
-            role="status"
-            aria-live="polite"
-        >
-            Connecting to PCStudies...
-        </p>
+        let isSubmitting = false;
 
-        <a href="index.html">Back to Home</a>
-
-    </div>
-</main>
-
-<script type="module">
-
-    import { auth } from "./firebase.js";
-
-    import {
-        signInWithEmailAndPassword,
-        signOut
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-    const loginForm = document.getElementById("loginForm");
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const loginButton = document.getElementById("loginButton");
-    const loginMessage = document.getElementById("loginMessage");
-
-    let isSubmitting = false;
-
-    function showMessage(message, type = "info") {
-        loginMessage.textContent = message;
-        loginMessage.className = "login-message " + type;
-    }
-
-    function getFriendlyError(error) {
-
-        switch (error.code) {
-
-            case "auth/operation-not-allowed":
-                return "Email/Password sign-in is disabled in the Firebase project connected to this website.";
-
-            case "auth/invalid-credential":
-            case "auth/invalid-login-credentials":
-                return "Incorrect email or password. Please check your details.";
-
-            case "auth/user-not-found":
-                return "This administrator email is not registered in this Firebase project.";
-
-            case "auth/wrong-password":
-                return "Incorrect password. Please try again.";
-
-            case "auth/invalid-email":
-                return "Please enter a valid email address.";
-
-            case "auth/unauthorized-domain":
-                return "This website domain is not authorized in Firebase Authentication.";
-
-            case "auth/network-request-failed":
-                return "Network connection failed. Please check your internet connection.";
-
-            case "auth/too-many-requests":
-                return "Too many attempts. Please wait and try again.";
-
-            case "auth/invalid-api-key":
-                return "Firebase API configuration is incorrect.";
-
-            default:
-                return "Login failed: " + (error.code || error.message);
-        }
-    }
-
-    // Check Firebase connection before enabling the form.
-    try {
-
-        if (!auth || !auth.app) {
-            throw new Error("Firebase Authentication is not initialized.");
+        function showMessage(message, type = "info") {
+            loginMessage.textContent = message;
+            loginMessage.className = "login-message " + type;
         }
 
-        console.log("PCStudies Firebase connected.");
-        console.log("Firebase project:", auth.app.options.projectId);
-
-        loginButton.disabled = false;
-        loginButton.textContent = "Login";
-
-        showMessage("Firebase connection successful. Please sign in.", "success");
-
-    } catch (error) {
-
-        console.error("Firebase initialization error:", error);
-
-        loginButton.disabled = true;
-
-        showMessage(
-            "Firebase connection failed. Check firebase.js and browser Console.",
-            "error"
-        );
-    }
-
-    loginForm.addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-        if (isSubmitting) return;
-
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
-
-        if (!email || !password) {
-            showMessage("Please enter your email and password.", "error");
-            return;
+        function getFriendlyError(error) {
+            switch (error.code) {
+                case "auth/operation-not-allowed":
+                    return "Email/Password sign-in is disabled in Firebase Authentication.";
+                case "auth/invalid-credential":
+                case "auth/invalid-login-credentials":
+                    return "Incorrect email or password.";
+                case "auth/user-not-found":
+                    return "Administrator email is not registered in Firebase.";
+                case "auth/wrong-password":
+                    return "Incorrect password. Please try again.";
+                case "auth/invalid-email":
+                    return "Please enter a valid email address.";
+                case "auth/unauthorized-domain":
+                    return "This domain is not authorized in Firebase Authentication.";
+                case "auth/network-request-failed":
+                    return "Network connection failed.";
+                case "auth/too-many-requests":
+                    return "Too many attempts. Please wait and try again.";
+                default:
+                    return "Login failed: " + (error.code || error.message);
+            }
         }
 
-        isSubmitting = true;
-        loginButton.disabled = true;
-        loginButton.textContent = "Signing in...";
-
-        showMessage("Checking administrator credentials...", "info");
-
-        try {
-
-            const userCredential = await signInWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-
-            console.log("Firebase authentication successful.");
-            console.log("Authenticated UID:", userCredential.user.uid);
-
+        if (!isFirebaseConfigured || !auth) {
+            loginButton.disabled = true;
+            loginButton.textContent = "Firebase Not Configured";
             showMessage(
-                "Login successful. Opening dashboard...",
-                "success"
+                "Static mode active: Add your Firebase keys in firebase.js to enable cloud login, or use the Local Content Workbench.",
+                "info"
             );
-
-            window.location.replace("admin.html");
-
-        } catch (error) {
-
-            console.error("PCStudies Firebase Login Error:", error.code, error.message);
-
-            showMessage(getFriendlyError(error), "error");
-
+        } else {
             loginButton.disabled = false;
             loginButton.textContent = "Login";
-
-            isSubmitting = false;
+            showMessage("Firebase connected. Please sign in.", "success");
         }
 
-    });
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            if (isSubmitting || !auth) return;
 
-</script>
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
 
+            if (!email || !password) {
+                showMessage("Please enter your email and password.", "error");
+                return;
+            }
+
+            isSubmitting = true;
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+            showMessage("Checking administrator credentials...", "info");
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showMessage("Login successful. Opening dashboard...", "success");
+                window.location.replace("admin.html");
+            } catch (error) {
+                showMessage(getFriendlyError(error), "error");
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+                isSubmitting = false;
+            }
+        });
+    </script>
 </body>
 </html>

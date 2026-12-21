@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCStudies &mdash; Programming Tutorials, School Notes &amp; Exam Prep</title>
+    <meta name="description" content="PCStudies provides programming tutorials (Python, JavaScript, HTML/CSS, C), Class 6-12 school notes, and competitive exam study materials for TSPSC, APPSC, UPSC, and SSC.">
+    <meta name="robots" content="index, follow">\n    <meta name="theme-color" content="#123b70">
+    <meta property="og:title" content="PCStudies &mdash; Learn Today, Lead Tomorrow">
+    <meta property="og:description" content="Coding tutorials, school study notes, and competitive exam preparation resources.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "PCStudies",
+      "description": "Free programming tutorials, school education notes, and competitive exam preparation materials.",
+      "url": "https://pcstudies.co.in/"
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="index.html" class="logo"><span>PC</span>Studies</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button"
+                    aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+                    &#9776;
+                </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="programming.html">Programming</a></li>
+                <li><a href="school.html">School Education</a></li>
+                <li><a href="exams.html">Competitive Exams</a></li>
+                <li><a href="materials.html">Study Materials</a></li>
+                <li><a href="articles.html">Daily Articles</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <p class="tagline">WELCOME TO PCSTUDIES</p>
+                    <h1>Learn Today.<br><span>Grow Your Future.</span></h1>
+                    <p>
+                        Your structured learning hub for practical programming tutorials,
+                        school education notes (Classes 6&ndash;12), and competitive exam guides.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="programming.html" class="btn">Start Programming</a>
+                        <a href="materials.html" class="btn btn-outline">Browse PDFs &amp; Notes</a>
+                    </div>
+                </div>
+
+                <div class="hero-code-preview" aria-label="Sample Python code snippet">
+                    <div class="hero-code-bar">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-amber"></span>
+                        <span class="dot dot-green"></span>
+                        <span>daily_study.py</span>
+                    </div>
+<pre><code>def study_plan(topic, minutes=45):
+    goals = ["Read Guide", "Run Code", "Solve MCQs"]
+    return f"PCStudies: {topic} ({minutes}m) -&gt; {goals}"
+
+print(study_plan("Python Functions"))</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <h2>What Do You Want to Learn Today?</h2>
+            <input
+                type="text"
+                id="courseSearch"
+                placeholder="Search Python, Mathematics, Class 10, TSPSC, UPSC..."
+                aria-label="Search courses">
+        </section>
+
+        <!-- Google AdSense Leaderboard Container (activates automatically when Publisher ID is set) -->
+        <div class="ad-slot ad-slot--leaderboard" aria-label="Advertisement">
+            <span class="ad-label">Advertisement</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </div>
+
+        <!-- Programming Hub -->
+        <section class="section" id="programming">
+            <h2>Programming &amp; Web Development</h2>
+            <p class="section-description">
+                Step-by-step coding tutorials with clean examples, syntax explanations, and practice problems.
+            </p>
+
+            <div class="course-container">
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">PY</div>
+                    <h3>Python Programming</h3>
+                    <p>Variables, loops, functions, data structures, and beginner automation scripts.</p>
+                    <a href="articles/python-basics-for-beginners.html" class="card-link">Read Python Guide &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">JS</div>
+                    <h3>JavaScript &amp; DOM</h3>
+                    <p>Modern ES6+ syntax, DOM manipulation, events, and interactive web logic.</p>
+                    <a href="articles/javascript-dom-and-events-guide.html" class="card-link">Read JS Guide &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">WEB</div>
+                    <h3>HTML5 &amp; Responsive CSS</h3>
+                    <p>Semantic layouts, Flexbox, CSS Grid, accessibility, and fast page structure.</p>
+                    <a href="articles/html-css-responsive-web-design.html" class="card-link">Read HTML/CSS Guide &rarr;</a>
+                </div>
+            </div>
+
+            <div class="section-cta">
+                <a href="programming.html" class="btn">Explore Full Programming Hub</a>
+            </div>
+        </section>
+
+        <!-- School Education -->
+        <section class="section" id="school">
+            <h2>School Education</h2>
+            <p class="section-description">
+                Build strong foundations with structured board notes, formula sheets, and solved examples.
+            </p>
+
+            <div class="course-container">
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">6–8</div>
+                    <h3>Classes 6&ndash;8</h3>
+                    <p>Core Mathematics, Science, and foundational coding concepts.</p>
+                    <a href="course.html?course=class6" class="card-link">Explore &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">9–10</div>
+                    <h3>Classes 9&ndash;10 (SSC)</h3>
+                    <p>Board exam revision notes, Science formulas, and Mathematics solutions.</p>
+                    <a href="course.html?course=class10" class="card-link">Explore &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">11–12</div>
+                    <h3>Classes 11&ndash;12 &amp; College</h3>
+                    <p>Intermediate concepts, C programming, and Computer Science fundamentals.</p>
+                    <a href="course.html?course=intermediate" class="card-link">Explore &rarr;</a>
+                </div>
+            </div>
+
+            <div class="section-cta">
+                <a href="school.html" class="btn">View All School Courses</a>
+            </div>
+        </section>
+
+        <!-- Competitive Exams -->
+        <section class="section exam-section" id="exams">
+            <h2>Competitive Exam Preparation</h2>
+            <p class="section-description">
+                Prepare smarter with topic-wise General Studies notes, Polity, History, and Aptitude guides.
+            </p>
+
+            <div class="course-container">
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">TS</div>
+                    <h3>TSPSC / APPSC</h3>
+                    <p>State public service examination preparation and Telangana &amp; AP GK.</p>
+                    <a href="course.html?course=tspsc" class="card-link">Explore &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">SSC</div>
+                    <h3>SSC / Railway / Banking</h3>
+                    <p>Quantitative Aptitude, Reasoning, and General Awareness preparation.</p>
+                    <a href="course.html?course=ssc" class="card-link">Explore &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">UPSC</div>
+                    <h3>UPSC Civil Services</h3>
+                    <p>Indian Polity, Geography, Economy, History, and Environment resources.</p>
+                    <a href="course.html?course=upsc" class="card-link">Explore &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">NEET</div>
+                    <h3>NEET / JEE</h3>
+                    <p>Physics, Chemistry, and Mathematics formula sheets and concept reviews.</p>
+                    <a href="course.html?course=neet" class="card-link">Explore &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">PD</div>
+                    <h3>Police / Defence</h3>
+                    <p>Focused GK and aptitude study guides for recruitment examinations.</p>
+                    <a href="course.html?course=defence" class="card-link">Explore &rarr;</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-icon" aria-hidden="true">CS</div>
+                    <h3>College &amp; Tech Interviews</h3>
+                    <p>C pointers, Python logic, JavaScript, and web fundamentals.</p>
+                    <a href="course.html?course=college" class="card-link">Explore &rarr;</a>
+                </div>
+            </div>
+
+            <div class="section-cta">
+                <a href="exams.html" class="btn">View All Competitive Exams</a>
+            </div>
+        </section>
+
+        <!-- Latest Daily Articles -->
+        <section class="section" id="daily-articles">
+            <h2>Latest Daily Study Guides &amp; Tutorials</h2>
+            <p class="section-description">
+                Fresh, original educational tutorials published daily across programming, school subjects, and exams.
+            </p>
+
+            <div class="cards-grid" id="articlesFeed" data-limit="3">
+                <article class="article-card">
+                    <span class="badge badge-programming">Python</span>
+                    <h3>Python Basics for Beginners: Variables, Loops &amp; Functions</h3>
+                    <div class="article-meta">2026-12-16 &bull; 7 min read</div>
+                    <p>Learn Python from scratch with clear syntax examples, loops, functions, and practice exercises.</p>
+                    <a href="articles/python-basics-for-beginners.html" class="card-link">Read Full Tutorial &rarr;</a>
+                </article>
+                <article class="article-card">
+                    <span class="badge badge-school">Class 10 Maths</span>
+                    <h3>Class 10 Quadratic Equations: Formulas &amp; Solved Examples</h3>
+                    <div class="article-meta">2026-12-16 &bull; 6 min read</div>
+                    <p>Master factorization, discriminant rules, and board exam problems step by step.</p>
+                    <a href="articles/class-10-mathematics-quadratic-equations.html" class="card-link">Read Full Tutorial &rarr;</a>
+                </article>
+                <article class="article-card">
+                    <span class="badge badge-competitive">Indian Polity</span>
+                    <h3>Fundamental Rights (Articles 12&ndash;35) Exam Revision Guide</h3>
+                    <div class="article-meta">2026-12-16 &bull; 8 min read</div>
+                    <p>Complete comparison table, constitutional writs, and MCQs for UPSC, TSPSC, and APPSC.</p>
+                    <a href="articles/indian-polity-fundamental-rights-guide.html" class="card-link">Read Full Tutorial &rarr;</a>
+                </article>
+            </div>
+
+            <div class="section-cta">
+                <a href="articles.html" class="btn btn-primary">View All Daily Articles</a>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <h2>About PCStudies</h2>
+            <p>
+                PCStudies is an independent educational platform built for school students, college programmers,
+                and competitive exam aspirants. We publish clear tutorials, verified study notes, and daily revision
+                guides designed for distraction-free reading on any device.
+            </p>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <h2>PCStudies</h2>
+                <p>Learn Today. Lead Tomorrow. Free programming tutorials, school study guides, and competitive exam resources.</p>
+            </div>
+            <div>
+                <h3>Learning Tracks</h3>
+                <ul class="footer-links">
+                    <li><a href="programming.html">Programming Hub</a></li>
+                    <li><a href="school.html">School Education</a></li>
+                    <li><a href="exams.html">Competitive Exams</a></li>
+                    <li><a href="materials.html">PDF Study Materials</a></li>
+                    <li><a href="articles.html">Daily Articles</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>About &amp; Policies</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PCStudies. All Rights Reserved. | Education &bull; Programming &bull; Success</p>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+            const searchInput = document.getElementById("courseSearch");
+
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener("click", () => {
+                    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+                    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+                    menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+                    navLinks.classList.toggle("active", !isOpen);
+                });
+
+                navLinks.querySelectorAll("a").forEach((link) => {
+                    link.addEventListener("click", () => {
+                        navLinks.classList.remove("active");
+                        menuToggle.setAttribute("aria-expanded", "false");
+                        menuToggle.setAttribute("aria-label", "Open navigation menu");
+                    });
+                });
+
+                document.addEventListener("click", (event) => {
+                    if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+                        navLinks.classList.remove("active");
+                        menuToggle.setAttribute("aria-expanded", "false");
+                        menuToggle.setAttribute("aria-label", "Open navigation menu");
+                    }
+                });
+            }
+
+            if (searchInput) {
+                const searchableCards = document.querySelectorAll(
+                    ".course-card, .article-card"
+                );
+
+                searchInput.addEventListener("input", () => {
+                    const query = searchInput.value.trim().toLocaleLowerCase();
+
+                    searchableCards.forEach((card) => {
+                        const text = card.textContent.toLocaleLowerCase();
+                        card.hidden = query !== "" && !text.includes(query);
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
+

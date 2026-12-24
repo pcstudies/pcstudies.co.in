@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contest Subscription (₹29 Offer / ₹99 Regular) | PCStudies</title>
+    <meta name="description" content="Subscribe to PCStudies 30-MCQ Competitive Exam Contests for TSPSC, APPSC, UPSC, SSC, and Banking. Offer price ₹29 per month (Regular ₹99).">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="index.html" class="logo"><span>PC</span>Studies</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programming.html">Programming</a></li>
+                <li><a href="exams.html">Competitive Exams</a></li>
+                <li><a href="mocktests.html">Mock Tests</a></li>
+                <li><a href="materials.html">Study Materials</a></li>
+                <li><a href="subscription.html" class="active">Subscription</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <p class="tagline">PCSTUDIES CONTEST PASS</p>
+        <h1>Unlock All 30-MCQ Exam Contests</h1>
+        <p>First 20 MCQs per subject are always free. Log in and subscribe for full 30-MCQ timed contests across all exams.</p>
+    </section>
+
+    <main id="main-content" class="section">
+        <div class="status-bar" id="subAccountStatus">
+            <p id="subStatusText">Checking login status...</p>
+            <div id="subStatusActions"></div>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <span class="offer-pill">FREE FOREVER</span>
+                <h2>Free Practice Plan</h2>
+                <div class="price-row">
+                    <span class="price-offer">₹0</span>
+                    <span>/ month</span>
+                </div>
+                <ul style="margin-left:20px; display:grid; gap:8px;">
+                    <li>First <strong>20 MCQs</strong> per subject unlocked without subscription</li>
+                    <li>Covers TSPSC, APPSC, UPSC, SSC &amp; Banking subjects</li>
+                    <li>Instant score &amp; detailed answer explanations</li>
+                    <li>Free PDF study materials &amp; programming tutorials</li>
+                </ul>
+                <a href="mocktests.html" class="btn btn-primary" style="text-align:center;margin-top:auto;">Start Free 20-MCQ Tests</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <span class="offer-pill">LIMITED OFFER — SAVE 70%</span>
+                <h2>PCStudies Contest Pass (1 Month)</h2>
+                <div class="price-row">
+                    <span class="price-strike">₹99</span>
+                    <span class="price-offer">₹29</span>
+                    <span>/ 1 month</span>
+                </div>
+                <p style="font-size:14px;color:var(--text-muted);">Regular charge: ₹99 INR per month • Today's offer price: <strong>₹29 INR per month</strong> (30 days validity). Login required.</p>
+                <ul style="margin-left:20px; display:grid; gap:8px;">
+                    <li>All <strong>30-MCQ Contest Tests</strong> unlocked across all 9 subjects</li>
+                    <li>30-minute timed exam simulation for TSPSC, APPSC, UPSC, SSC &amp; Banking</li>
+                    <li>Contest score history saved to your student account</li>
+                    <li>Full step-by-step explanations after submission</li>
+                </ul>
+                <button type="button" id="subscribeOfferBtn" class="btn" style="width:100%;margin-top:auto;">
+                    Login &amp; Subscribe for ₹29/month
+                </button>
+                <p id="subActionMsg" aria-live="polite" style="font-size:14px;font-weight:600;color:var(--navy);"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <p>© 2026 PCStudies. All Rights Reserved. | <a href="privacy-policy.html" style="color:#f4b942;">Privacy Policy</a> | <a href="terms.html" style="color:#f4b942;">Terms</a> | <a href="contact.html" style="color:#f4b942;">Contact</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="mocktests.js"></script>
+    <script>
+        (function initSubscriptionPage() {
+            const statusText = document.getElementById("subStatusText");
+            const statusActions = document.getElementById("subStatusActions");
+            const subBtn = document.getElementById("subscribeOfferBtn");
+            const subMsg = document.getElementById("subActionMsg");
+
+            function refreshUI() {
+                const user = window.PCStudiesAuth.getCurrentUser();
+                statusActions.innerHTML = "";
+
+                if (!user) {
+                    statusText.innerHTML = "<strong>Login Required:</strong> Every person must sign in before subscribing.";
+                    const loginLink = document.createElement("a");
+                    loginLink.href = "student-login.html?next=subscription.html";
+                    loginLink.className = "download-btn";
+                    loginLink.textContent = "Student Login / Sign Up";
+                    statusActions.appendChild(loginLink);
+                    subBtn.textContent = "Login to Subscribe (₹29 Offer)";
+                    return;
+                }
+
+                const sub = window.PCStudiesAuth.getSubscription(user.email);
+                if (sub && sub.active) {
+                    const exp = new Date(sub.expiresAt).toLocaleDateString("en-IN");
+                    statusText.innerHTML =
+                        "Signed in as <strong>" + user.name + "</strong> (" + user.email + ") • " +
+                        "<span style=\"color:#15803d;font-weight:700;\">1-Month Contest Pass Active</span> until " + exp;
+                    subBtn.textContent = "Go to 30-MCQ Contests →";
+                } else {
+                    statusText.innerHTML =
+                        "Signed in as <strong>" + user.name + "</strong> (" + user.email + ") • Ready to activate ₹29/month Offer.";
+                    subBtn.textContent = "Activate 1-Month Pass (₹29 Offer / Reg. ₹99)";
+                }
+
+                const logoutBtn = document.createElement("button");
+                logoutBtn.type = "button";
+                logoutBtn.className = "view-pdf-btn";
+                logoutBtn.style.cursor = "pointer";
+                logoutBtn.textContent = "Logout";
+                logoutBtn.addEventListener("click", function () {
+                    window.PCStudiesAuth.logout();
+                    refreshUI();
+                });
+                statusActions.appendChild(logoutBtn);
+            }
+
+            subBtn.addEventListener("click", function () {
+                const user = window.PCStudiesAuth.getCurrentUser();
+                if (!user) {
+                    window.location.href = "student-login.html?next=subscription.html";
+                    return;
+                }
+
+                const existing = window.PCStudiesAuth.getSubscription(user.email);
+                if (existing && existing.active) {
+                    window.location.href = "mocktests.html";
+                    return;
+                }
+
+                if (typeof PCSTUDIES_SUBSCRIPTION_CONFIG !== "undefined" && PCSTUDIES_SUBSCRIPTION_CONFIG.razorpayPaymentLink) {
+                    window.open(PCSTUDIES_SUBSCRIPTION_CONFIG.razorpayPaymentLink, "_blank", "noopener,noreferrer");
+                    subMsg.textContent = "Complete ₹29 payment in the Razorpay checkout tab, then verify with your backend webhook.";
+                    return;
+                }
+
+                const activeSub = window.PCStudiesAuth.activateOfferSubscription(user.email);
+                subMsg.textContent =
+                    "1-Month Contest Pass activated (Offer ₹29 INR, Regular ₹99 INR) valid until " +
+                    new Date(activeSub.expiresAt).toLocaleDateString("en-IN") +
+                    ". Opening Mock Tests...";
+                refreshUI();
+                setTimeout(function () {
+                    window.location.href = "mocktests.html";
+                }, 1200);
+            });
+
+            refreshUI();
+        })();
+    </script>
+</body>
+</html>

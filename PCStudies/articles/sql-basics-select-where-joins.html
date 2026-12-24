@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Basics: SELECT, WHERE, JOIN &amp; GROUP BY Explained | PCStudies</title>
+    <meta name="description" content="Learn SQL query fundamentals on PCStudies: SELECT, WHERE filtering, INNER JOIN, GROUP BY aggregations, and interview practice queries.">
+    <link rel="stylesheet" href="../style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "SQL Basics: SELECT, WHERE, JOIN & GROUP BY Explained",
+      "datePublished": "2026-12-16",
+      "author": { "@type": "Organization", "name": "PCStudies" }
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="../index.html" class="logo"><span>PC</span>Studies</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../programming.html" class="active">Programming</a></li>
+                <li><a href="../school.html">School Education</a></li>
+                <li><a href="../exams.html">Competitive Exams</a></li>
+                <li><a href="../materials.html">Study Materials</a></li>
+                <li><a href="../articles.html">Daily Articles</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" class="article-shell">
+        <article class="article-main">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../programming.html">Programming</a> / SQL Basics
+            </nav>
+
+            <header class="article-header">
+                <span class="badge badge-programming">SQL &amp; Databases</span>
+                <h1>SQL Basics: SELECT, WHERE, JOIN &amp; GROUP BY Explained</h1>
+                <div class="article-byline">
+                    <span>By PCStudies Editorial</span>
+                    <span>Published: December 16, 2026</span>
+                    <span>Reading Time: 7 min</span>
+                </div>
+            </header>
+
+            <div class="toc-box">
+                <h2>In This Guide</h2>
+                <ul>
+                    <li><a href="#select-where">1. Retrieving and Filtering Rows (SELECT &amp; WHERE)</a></li>
+                    <li><a href="#group-by">2. Aggregating Data with GROUP BY &amp; HAVING</a></li>
+                    <li><a href="#joins">3. Combining Tables Using INNER &amp; LEFT JOIN</a></li>
+                    <li><a href="#practice">4. Practice Interview Queries</a></li>
+                </ul>
+            </div>
+
+            <div class="article-body">
+                <p>Structured Query Language (<strong>SQL</strong>) is essential for backend programming, data analytics, and college database exams. Every relational database — PostgreSQL, MySQL, SQLite, and SQL Server — relies on the same core query clauses.</p>
+
+                <h2 id="select-where">1. Retrieving and Filtering Rows (SELECT &amp; WHERE)</h2>
+                <p>Use <code>SELECT</code> to pick specific columns and <code>WHERE</code> to filter rows before sorting with <code>ORDER BY</code>.</p>
+
+                <div class="code-block">
+                    <div class="code-header"><span>sql — select_where.sql</span><button type="button" class="copy-code-btn">Copy</button></div>
+<pre><code>SELECT student_name, subject, score
+FROM exam_results
+WHERE score &gt;= 80
+ORDER BY score DESC;</code></pre>
+                </div>
+
+                <h2 id="group-by">2. Aggregating Data with GROUP BY &amp; HAVING</h2>
+                <p>Aggregate functions like <code>COUNT()</code>, <code>AVG()</code>, <code>SUM()</code>, and <code>MAX()</code> summarize groups of rows. Remember: <code>WHERE</code> filters individual rows, whereas <code>HAVING</code> filters grouped summaries.</p>
+
+                <div class="code-block">
+                    <div class="code-header"><span>sql — group_by.sql</span><button type="button" class="copy-code-btn">Copy</button></div>
+<pre><code>SELECT subject, COUNT(*) AS total_students, AVG(score) AS avg_score
+FROM exam_results
+GROUP BY subject
+HAVING AVG(score) &gt;= 75;</code></pre>
+                </div>
+
+                <div class="ad-slot ad-slot--in-article" aria-label="Advertisement">
+                    <span class="ad-label">Advertisement</span>
+                    <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                </div>
+
+                <h2 id="joins">3. Combining Tables Using INNER &amp; LEFT JOIN</h2>
+                <table class="article-table">
+                    <thead>
+                        <tr><th>Join Type</th><th>Behavior</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>INNER JOIN</code></td><td>Returns only rows that have matching keys in both tables.</td></tr>
+                        <tr><td><code>LEFT JOIN</code></td><td>Returns all rows from the left table and matched rows (or NULL) from the right table.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="code-block">
+                    <div class="code-header"><span>sql — joins.sql</span><button type="button" class="copy-code-btn">Copy</button></div>
+<pre><code>SELECT s.name, c.course_title
+FROM students s
+INNER JOIN enrollments e ON s.id = e.student_id
+INNER JOIN courses c ON e.course_id = c.id;</code></pre>
+                </div>
+
+                <div class="callout-box">
+                    <strong>Execution Order Tip:</strong> SQL logically processes clauses in this order: <code>FROM</code> → <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code>.
+                </div>
+
+                <h2 id="practice">4. Practice Interview Queries</h2>
+                <ol>
+                    <li>Write a query to count how many students scored above 90 in each subject.</li>
+                    <li>Explain the difference between <code>WHERE</code> and <code>HAVING</code> in one sentence.</li>
+                    <li>Use <code>LEFT JOIN</code> to find students who have not enrolled in any course yet (hint: check <code>WHERE e.id IS NULL</code>).</li>
+                </ol>
+            </div>
+        </article>
+
+        <aside>
+            <div class="sidebar-widget">
+                <h3>Related Programming Guides</h3>
+                <ul class="sidebar-links">
+                    <li><a href="python-basics-for-beginners.html">Python Basics for Beginners →</a></li>
+                    <li><a href="javascript-dom-and-events-guide.html">JavaScript DOM &amp; Events →</a></li>
+                    <li><a href="c-programming-fundamentals-pointers.html">C Programming &amp; Pointers →</a></li>
+                </ul>
+            </div>
+            <div class="ad-slot ad-slot--sidebar" aria-label="Advertisement">
+                <span class="ad-label">Advertisement</span>
+                <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <p>© 2026 PCStudies. All Rights Reserved. | <a href="../privacy-policy.html" style="color:#f4b942;">Privacy Policy</a> | <a href="../contact.html" style="color:#f4b942;">Contact</a></p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login &amp; Registration | PCStudies</title>
+    <meta name="description" content="Sign in or create a PCStudies student account to subscribe to 30-MCQ competitive exam contests.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--navy);
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .auth-tab.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+        .auth-msg {
+            margin-top: 14px;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .auth-msg.error { background: #fde8e8; color: #b42318; }
+        .auth-msg.success { background: #e6f4ea; color: #137333; }
+        .auth-msg.info { background: #e8f0fe; color: #174ea6; }
+    </style>
+</head>
+<body>
+    <main class="login-container">
+        <div class="login-card">
+            <h1>PCStudies</h1>
+            <h2>Student Account</h2>
+            <p>Login is required for every subscriber before unlocking 30-MCQ Contests.</p>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabSignIn">Sign In</button>
+                <button type="button" class="auth-tab" id="tabRegister">Create Account</button>
+            </div>
+
+            <form id="studentAuthForm" style="display:flex;flex-direction:column;gap:12px;">
+                <div id="nameFieldGroup" hidden>
+                    <label for="studentName" style="font-weight:700;display:block;margin-bottom:6px;">Full Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:6px;">
+                </div>
+
+                <label for="studentEmail" style="font-weight:700;">Email Address</label>
+                <input type="email" id="studentEmail" placeholder="you@example.com" autocomplete="email" required style="padding:12px;border:1px solid #cbd5e1;border-radius:6px;">
+
+                <label for="studentPassword" style="font-weight:700;">Password</label>
+                <input type="password" id="studentPassword" placeholder="Minimum 6 characters" autocomplete="current-password" minlength="6" required style="padding:12px;border:1px solid #cbd5e1;border-radius:6px;">
+
+                <button type="submit" id="authSubmitBtn" class="admin-submit">Sign In</button>
+            </form>
+
+            <p id="authMessage" class="auth-msg info" role="status" aria-live="polite">
+                Sign in or create an account to subscribe (Offer: ₹29/month, Regular ₹99/month).
+            </p>
+
+            <a href="mocktests.html">← Back to Mock Tests</a>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </main>
+
+    <script src="mocktests.js"></script>
+    <script type="module">
+        import { auth, isFirebaseConfigured } from "./firebase.js";
+        import {
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+        const tabSignIn = document.getElementById("tabSignIn");
+        const tabRegister = document.getElementById("tabRegister");
+        const nameGroup = document.getElementById("nameFieldGroup");
+        const nameInput = document.getElementById("studentName");
+        const emailInput = document.getElementById("studentEmail");
+        const passInput = document.getElementById("studentPassword");
+        const submitBtn = document.getElementById("authSubmitBtn");
+        const authMsg = document.getElementById("authMessage");
+        const form = document.getElementById("studentAuthForm");
+
+        let mode = "signin";
+        const nextUrl = new URLSearchParams(window.location.search).get("next") || "subscription.html";
+
+        function setMode(newMode) {
+            mode = newMode;
+            tabSignIn.classList.toggle("active", mode === "signin");
+            tabRegister.classList.toggle("active", mode === "register");
+            nameGroup.hidden = mode === "signin";
+            nameInput.required = mode === "register";
+            submitBtn.textContent = mode === "signin" ? "Sign In" : "Create Account & Continue";
+        }
+
+        tabSignIn.addEventListener("click", () => setMode("signin"));
+        tabRegister.addEventListener("click", () => setMode("register"));
+
+        function showMsg(msg, type = "info") {
+            authMsg.textContent = msg;
+            authMsg.className = "auth-msg " + type;
+        }
+
+        if (window.PCStudiesAuth.getCurrentUser()) {
+            showMsg("Already signed in! Redirecting...", "success");
+            setTimeout(() => window.location.replace(nextUrl), 600);
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passInput.value;
+
+            try {
+                if (isFirebaseConfigured && auth) {
+                    if (mode === "register") {
+                        await createUserWithEmailAndPassword(auth, email, password);
+                    } else {
+                        await signInWithEmailAndPassword(auth, email, password);
+                    }
+                    window.PCStudiesAuth.setSessionFromExternalAuth(email, name || email.split("@")[0]);
+                } else {
+                    if (mode === "register") {
+                        window.PCStudiesAuth.register(name, email, password);
+                    } else {
+                        window.PCStudiesAuth.login(email, password);
+                    }
+                }
+                showMsg("Login successful! Redirecting...", "success");
+                window.location.replace(nextUrl);
+            } catch (err) {
+                showMsg(err.message || "Authentication failed.", "error");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -201,6 +201,75 @@ header:has(.navbar) {
 .hero-code-preview .tok-str { color: #86efac; }
 .hero-code-preview .tok-num { color: #f9a8d4; }
 
+.hero-plan-card {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.5;
+}
+
+.plan-card-title {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+.plan-card-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.plan-card-list li {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.plan-card-list li strong {
+    color: var(--amber);
+    font-size: 14.5px;
+}
+
+.plan-card-list li span {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.plan-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13.5px;
+    color: #e2e8f0;
+}
+
+.plan-card-footer s {
+    color: #94a3b8;
+    margin-left: 4px;
+}
+
+.plan-card-footer a {
+    color: var(--amber);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.plan-card-footer a:hover {
+    text-decoration: underline;
+}
+
 .hero-code-bar {
     display: flex;
     align-items: center;

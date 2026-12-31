@@ -72,11 +72,27 @@
                 <button type="button" id="subscribeOfferBtn" class="btn" style="width:100%;margin-top:auto;">
                     Login &amp; Pay ₹29/month
                 </button>
-                <div id="paymentVerifyBox" hidden style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);display:grid;gap:10px;">
-                    <p style="font-size:14px;font-weight:700;color:var(--navy);margin:0;">UPI Payment Details</p>
-                    <p id="upiDetailsText" style="font-size:13px;color:var(--text-muted);margin:0;">Pay <strong>₹29</strong> to UPI ID: <strong id="upiIdDisplay"></strong> (PhonePe / GPay / Paytm / BHIM).</p>
-                    <p style="font-size:13px;color:var(--text-muted);margin:0;">Your 30-MCQ Contest Pass unlocks only after your payment ID / UTR is verified.</p>
-                    <input type="text" id="paymentRefInput" placeholder="Enter Razorpay Payment ID or UPI UTR" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
+                <div id="paymentVerifyBox" hidden style="margin-top:12px;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);display:grid;gap:12px;">
+                    <p style="font-size:15px;font-weight:700;color:var(--navy);margin:0;">Pay ₹29 via UPI (QR Code or Copy UPI ID)</p>
+                    <p style="font-size:13px;color:var(--text-muted);margin:0;">
+                        <strong>Tip:</strong> PhonePe/GPay often block direct browser payment links for security. Scan the QR code below or copy the UPI ID and pay directly inside your UPI app.
+                    </p>
+                    <div id="upiQrWrap" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:#ffffff;border:1px solid var(--border);border-radius:8px;">
+                        <img id="upiQrImage" alt="UPI QR code to pay PCStudies" width="180" height="180" style="display:block;border-radius:6px;">
+                        <span style="font-size:12px;color:#64748b;">Scan with PhonePe • GPay • Paytm • BHIM</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#ffffff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                        <span style="font-size:13px;color:var(--text-muted);">UPI ID:</span>
+                        <strong id="upiIdDisplay" style="font-family:var(--font-mono);font-size:14px;color:var(--navy);flex:1;min-width:140px;"></strong>
+                        <button type="button" id="copyUpiBtn" class="view-pdf-btn" style="cursor:pointer;padding:6px 12px;font-size:13px;">Copy UPI ID</button>
+                    </div>
+                    <ol style="margin:0 0 0 18px;font-size:13px;color:var(--text-muted);display:grid;gap:4px;">
+                        <li>Scan the QR code or paste the UPI ID in PhonePe / GPay / Paytm.</li>
+                        <li>Send <strong>₹29</strong> to <strong>CHITYALA PRASHANTH</strong>.</li>
+                        <li>Enter the <strong>12-digit UTR / Transaction ID</strong> below to submit for verification.</li>
+                    </ol>
+                    <p style="font-size:12.5px;color:#64748b;margin:0;">Your 30-MCQ Contest Pass unlocks only after your payment ID / UTR is verified.</p>
+                    <input type="text" id="paymentRefInput" placeholder="Enter 12-digit UPI UTR / Payment ID" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
                     <button type="button" id="submitPaymentRefBtn" class="download-btn" style="border:none;cursor:pointer;">Submit for Verification</button>
                 </div>
                 <p id="subActionMsg" aria-live="polite" style="font-size:14px;font-weight:600;color:var(--navy);"></p>
@@ -100,11 +116,40 @@
             const subMsg = document.getElementById("subActionMsg");
             const verifyBox = document.getElementById("paymentVerifyBox");
             const upiIdDisplay = document.getElementById("upiIdDisplay");
+            const upiQrImage = document.getElementById("upiQrImage");
+            const copyUpiBtn = document.getElementById("copyUpiBtn");
             const paymentRefInput = document.getElementById("paymentRefInput");
             const submitRefBtn = document.getElementById("submitPaymentRefBtn");
 
-            if (upiIdDisplay && typeof PCSTUDIES_SUBSCRIPTION_CONFIG !== "undefined") {
-                upiIdDisplay.textContent = (PCSTUDIES_SUBSCRIPTION_CONFIG.upiId || "").trim();
+            if (typeof PCSTUDIES_SUBSCRIPTION_CONFIG !== "undefined") {
+                const upiIdVal = (PCSTUDIES_SUBSCRIPTION_CONFIG.upiId || "").trim();
+                if (upiIdDisplay) {
+                    upiIdDisplay.textContent = upiIdVal;
+                }
+                if (upiQrImage && upiIdVal) {
+                    const payee = encodeURIComponent(PCSTUDIES_SUBSCRIPTION_CONFIG.upiPayeeName || "PCStudies");
+                    const amount = Number(PCSTUDIES_SUBSCRIPTION_CONFIG.offerPriceINR || 29).toFixed(2);
+                    // Keep QR payload strictly alphanumeric (no email/special chars) to avoid UPI security blocks
+                    const qrData = "upi://pay?pa=" + upiIdVal + "&pn=" + payee + "&am=" + amount + "&cu=INR";
+                    upiQrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=" + encodeURIComponent(qrData);
+                }
+            }
+
+            if (copyUpiBtn && upiIdDisplay) {
+                copyUpiBtn.addEventListener("click", function () {
+                    const idText = upiIdDisplay.textContent.trim();
+                    if (!idText) return;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(idText).then(function () {
+                            copyUpiBtn.textContent = "Copied ✓";
+                            setTimeout(function () { copyUpiBtn.textContent = "Copy UPI ID"; }, 1800);
+                        }).catch(function () {
+                            copyUpiBtn.textContent = idText;
+                        });
+                    } else {
+                        copyUpiBtn.textContent = idText;
+                    }
+                });
             }
 
             function escapeHtml(str) {
@@ -199,13 +244,10 @@
 
                 if (upiId) {
                     const amount = PCSTUDIES_SUBSCRIPTION_CONFIG.offerPriceINR;
-                    const payee = encodeURIComponent(PCSTUDIES_SUBSCRIPTION_CONFIG.upiPayeeName || "PCStudies");
-                    const note = encodeURIComponent("PCStudies 1-Month Contest Pass - " + user.email);
-                    const upiUrl = "upi://pay?pa=" + encodeURIComponent(upiId) + "&pn=" + payee + "&am=" + amount + "&cu=INR&tn=" + note;
-                    window.location.href = upiUrl;
                     verifyBox.hidden = false;
+                    verifyBox.scrollIntoView({ behavior: "smooth", block: "center" });
                     subMsg.style.color = "#1d4ed8";
-                    subMsg.textContent = "Pay ₹" + amount + " to UPI ID (" + upiId + "), then submit your UTR / Transaction ID below. Contest access opens only after verification.";
+                    subMsg.textContent = "Scan the QR code or copy UPI ID (" + upiId + ") and pay ₹" + amount + " directly in PhonePe / GPay / Paytm. Then enter your 12-digit UTR below for verification.";
                     return;
                 }
 

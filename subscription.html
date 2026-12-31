@@ -70,8 +70,14 @@
                     <li>Full step-by-step explanations after submission</li>
                 </ul>
                 <button type="button" id="subscribeOfferBtn" class="btn" style="width:100%;margin-top:auto;">
-                    Login &amp; Subscribe for ₹29/month
+                    Login &amp; Pay ₹29/month
                 </button>
+                <div id="paymentVerifyBox" hidden style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);display:grid;gap:10px;">
+                    <p style="font-size:14px;font-weight:700;color:var(--navy);margin:0;">Already paid ₹29? Submit Payment Reference</p>
+                    <p style="font-size:13px;color:var(--text-muted);margin:0;">Your 30-MCQ Contest Pass unlocks only after your payment ID / UTR is verified.</p>
+                    <input type="text" id="paymentRefInput" placeholder="Enter Razorpay Payment ID or UPI UTR" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
+                    <button type="button" id="submitPaymentRefBtn" class="download-btn" style="border:none;cursor:pointer;">Submit for Verification</button>
+                </div>
                 <p id="subActionMsg" aria-live="polite" style="font-size:14px;font-weight:600;color:var(--navy);"></p>
             </div>
         </div>
@@ -91,19 +97,39 @@
             const statusActions = document.getElementById("subStatusActions");
             const subBtn = document.getElementById("subscribeOfferBtn");
             const subMsg = document.getElementById("subActionMsg");
+            const verifyBox = document.getElementById("paymentVerifyBox");
+            const paymentRefInput = document.getElementById("paymentRefInput");
+            const submitRefBtn = document.getElementById("submitPaymentRefBtn");
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function hasPaymentGateway() {
+                if (typeof PCSTUDIES_SUBSCRIPTION_CONFIG === "undefined") return false;
+                return Boolean(
+                    (PCSTUDIES_SUBSCRIPTION_CONFIG.razorpayPaymentLink || "").trim() ||
+                    (PCSTUDIES_SUBSCRIPTION_CONFIG.upiId || "").trim()
+                );
+            }
 
             function refreshUI() {
                 const user = window.PCStudiesAuth.getCurrentUser();
                 statusActions.innerHTML = "";
 
                 if (!user) {
-                    statusText.innerHTML = "<strong>Login Required:</strong> Every person must sign in before subscribing.";
+                    statusText.innerHTML = "<strong>Login Required:</strong> Every person must sign in before paying for the ₹29/month Contest Pass.";
                     const loginLink = document.createElement("a");
                     loginLink.href = "student-login.html?next=subscription.html";
                     loginLink.className = "download-btn";
                     loginLink.textContent = "Student Login / Sign Up";
                     statusActions.appendChild(loginLink);
-                    subBtn.textContent = "Login to Subscribe (₹29 Offer)";
+                    subBtn.textContent = "Login to Pay (₹29 Offer)";
+                    verifyBox.hidden = true;
                     return;
                 }
 
@@ -111,13 +137,21 @@
                 if (sub && sub.active) {
                     const exp = new Date(sub.expiresAt).toLocaleDateString("en-IN");
                     statusText.innerHTML =
-                        "Signed in as <strong>" + user.name + "</strong> (" + user.email + ") • " +
+                        "Signed in as <strong>" + escapeHtml(user.name) + "</strong> (" + escapeHtml(user.email) + ") • " +
                         "<span style=\"color:#15803d;font-weight:700;\">1-Month Contest Pass Active</span> until " + exp;
                     subBtn.textContent = "Go to 30-MCQ Contests →";
+                    verifyBox.hidden = true;
+                } else if (sub && sub.status === "pending_verification") {
+                    statusText.innerHTML =
+                        "Signed in as <strong>" + escapeHtml(user.name) + "</strong> (" + escapeHtml(user.email) + ") • " +
+                        "<span style=\"color:#b45309;font-weight:700;\">Payment Pending Verification</span> (Ref: " + escapeHtml(sub.paymentRef || "") + ")";
+                    subBtn.textContent = "Pay Again / Open Payment Link";
+                    verifyBox.hidden = !hasPaymentGateway();
                 } else {
                     statusText.innerHTML =
-                        "Signed in as <strong>" + user.name + "</strong> (" + user.email + ") • Ready to activate ₹29/month Offer.";
-                    subBtn.textContent = "Activate 1-Month Pass (₹29 Offer / Reg. ₹99)";
+                        "Signed in as <strong>" + escapeHtml(user.name) + "</strong> (" + escapeHtml(user.email) + ") • Payment required to unlock 30-MCQ Contests.";
+                    subBtn.textContent = "Pay ₹29/month (Reg. ₹99/month)";
+                    verifyBox.hidden = !hasPaymentGateway();
                 }
 
                 const logoutBtn = document.createElement("button");
@@ -127,6 +161,7 @@
                 logoutBtn.textContent = "Logout";
                 logoutBtn.addEventListener("click", function () {
                     window.PCStudiesAuth.logout();
+                    subMsg.textContent = "";
                     refreshUI();
                 });
                 statusActions.appendChild(logoutBtn);
@@ -145,22 +180,56 @@
                     return;
                 }
 
-                if (typeof PCSTUDIES_SUBSCRIPTION_CONFIG !== "undefined" && PCSTUDIES_SUBSCRIPTION_CONFIG.razorpayPaymentLink) {
-                    window.open(PCSTUDIES_SUBSCRIPTION_CONFIG.razorpayPaymentLink, "_blank", "noopener,noreferrer");
-                    subMsg.textContent = "Complete ₹29 payment in the Razorpay checkout tab, then verify with your backend webhook.";
+                const rzpLink = (PCSTUDIES_SUBSCRIPTION_CONFIG.razorpayPaymentLink || "").trim();
+                const upiId = (PCSTUDIES_SUBSCRIPTION_CONFIG.upiId || "").trim();
+
+                if (rzpLink) {
+                    window.open(rzpLink, "_blank", "noopener,noreferrer");
+                    verifyBox.hidden = false;
+                    subMsg.style.color = "#1d4ed8";
+                    subMsg.textContent = "Complete the ₹29 payment in the Razorpay checkout tab, then submit your Payment ID below. Contest access opens only after verification.";
                     return;
                 }
 
-                const activeSub = window.PCStudiesAuth.activateOfferSubscription(user.email);
+                if (upiId) {
+                    const amount = PCSTUDIES_SUBSCRIPTION_CONFIG.offerPriceINR;
+                    const payee = encodeURIComponent(PCSTUDIES_SUBSCRIPTION_CONFIG.upiPayeeName || "PCStudies");
+                    const note = encodeURIComponent("PCStudies 1-Month Contest Pass - " + user.email);
+                    const upiUrl = "upi://pay?pa=" + encodeURIComponent(upiId) + "&pn=" + payee + "&am=" + amount + "&cu=INR&tn=" + note;
+                    window.location.href = upiUrl;
+                    verifyBox.hidden = false;
+                    subMsg.style.color = "#1d4ed8";
+                    subMsg.textContent = "Pay ₹" + amount + " to UPI ID (" + upiId + "), then submit your UTR / Transaction ID below. Contest access opens only after verification.";
+                    return;
+                }
+
+                // Never activate a paid subscription without completing payment!
+                subMsg.style.color = "#b45309";
                 subMsg.textContent =
-                    "1-Month Contest Pass activated (Offer ₹29 INR, Regular ₹99 INR) valid until " +
-                    new Date(activeSub.expiresAt).toLocaleDateString("en-IN") +
-                    ". Opening Mock Tests...";
-                refreshUI();
-                setTimeout(function () {
-                    window.location.href = "mocktests.html";
-                }, 1200);
+                    "Online payment checkout is not enabled yet. The 30-MCQ Contest Pass will NOT open without completing the ₹29/month payment (Regular ₹99/month). You can still practice all 20 Free MCQs per subject on Mock Tests.";
             });
+
+            if (submitRefBtn) {
+                submitRefBtn.addEventListener("click", function () {
+                    const user = window.PCStudiesAuth.getCurrentUser();
+                    if (!user) {
+                        window.location.href = "student-login.html?next=subscription.html";
+                        return;
+                    }
+                    try {
+                        const method = (PCSTUDIES_SUBSCRIPTION_CONFIG.razorpayPaymentLink || "").trim() ? "razorpay" : "upi";
+                        const pending = window.PCStudiesAuth.submitPendingPayment(user.email, paymentRefInput.value, method);
+                        subMsg.style.color = "#b45309";
+                        subMsg.textContent =
+                            "Payment reference submitted (" + pending.paymentRef + "). Status: Pending Verification. 30-MCQ Contests remain locked until payment is verified.";
+                        paymentRefInput.value = "";
+                        refreshUI();
+                    } catch (err) {
+                        subMsg.style.color = "#b91c1c";
+                        subMsg.textContent = err.message;
+                    }
+                });
+            }
 
             refreshUI();
         })();

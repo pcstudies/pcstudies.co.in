@@ -7,8 +7,11 @@ const PCSTUDIES_SUBSCRIPTION_CONFIG = {
     regularPriceINR: 99,
     offerPriceINR: 29,
     durationDays: 30,
-    // Optional: Add your live Razorpay Payment Link URL when ready for production payments:
-    razorpayPaymentLink: ""
+    // Set your live Razorpay Payment Link URL (e.g., https://rzp.io/l/your-link) when ready:
+    razorpayPaymentLink: "",
+    // Optional: Add your UPI ID (e.g., yourname@upi) for manual UPI payment + verification:
+    upiId: "",
+    upiPayeeName: "PCStudies"
 };
 
 const PCStudiesAuth = (function () {
@@ -83,28 +86,52 @@ const PCStudiesAuth = (function () {
         const subs = readJson(SUBS_KEY, {});
         const sub = subs[email.toLowerCase()];
         if (!sub) return null;
-        const isActive = new Date(sub.expiresAt).getTime() > Date.now();
-        return { ...sub, active: isActive };
+        const notExpired = new Date(sub.expiresAt).getTime() > Date.now();
+        const isVerified = sub.status === "active" && sub.paymentVerified === true && Boolean(sub.paymentRef);
+        return { ...sub, active: notExpired && isVerified };
     }
 
-    function activateOfferSubscription(email) {
+    function submitPendingPayment(email, paymentRef, method) {
         if (!email) {
-            throw new Error("Login is required before subscribing.");
+            throw new Error("Login is required before submitting payment details.");
+        }
+        const cleanRef = String(paymentRef || "").trim();
+        if (cleanRef.length < 6) {
+            throw new Error("Please enter a valid Payment ID / UTR reference (minimum 6 characters).");
         }
         const subs = readJson(SUBS_KEY, {});
         const now = new Date();
-        const expiry = new Date(now.getTime() + PCSTUDIES_SUBSCRIPTION_CONFIG.durationDays * 86400000);
         const record = {
             plan: PCSTUDIES_SUBSCRIPTION_CONFIG.planName,
             regularPriceINR: PCSTUDIES_SUBSCRIPTION_CONFIG.regularPriceINR,
             paidINR: PCSTUDIES_SUBSCRIPTION_CONFIG.offerPriceINR,
-            startedAt: now.toISOString(),
-            expiresAt: expiry.toISOString()
+            status: "pending_verification",
+            paymentVerified: false,
+            paymentMethod: method || "online",
+            paymentRef: cleanRef,
+            submittedAt: now.toISOString(),
+            expiresAt: now.toISOString()
         };
         subs[email.toLowerCase()] = record;
         writeJson(SUBS_KEY, subs);
-        return { ...record, active: true };
+        return { ...record, active: false };
     }
+
+    function clearUnverifiedSubscriptions() {
+        const subs = readJson(SUBS_KEY, {});
+        let changed = false;
+        Object.keys(subs).forEach(function (emailKey) {
+            const sub = subs[emailKey];
+            if (sub && sub.status !== "pending_verification" && sub.paymentVerified !== true) {
+                delete subs[emailKey];
+                changed = true;
+            }
+        });
+        if (changed) writeJson(SUBS_KEY, subs);
+    }
+
+    // Immediately remove any legacy free-activated records missing verified payment proof
+    clearUnverifiedSubscriptions();
 
     function saveScore(entry) {
         const list = readJson(SCORES_KEY, []);
@@ -125,7 +152,7 @@ const PCStudiesAuth = (function () {
         setSessionFromExternalAuth: setSessionFromExternalAuth,
         logout: logout,
         getSubscription: getSubscription,
-        activateOfferSubscription: activateOfferSubscription,
+        submitPendingPayment: submitPendingPayment,
         saveScore: saveScore,
         getScores: getScores
     };
@@ -182,15 +209,27 @@ window.PCStudiesAuth = PCStudiesAuth;
                 "</strong> • <span style=\"color:#15803d;font-weight:700;\">Contest Pass Active</span> (Valid till " +
                 expDate +
                 ")";
+        } else if (sub && sub.status === "pending_verification") {
+            statusText.innerHTML =
+                "Signed in as <strong>" +
+                escapeHtml(user.name) +
+                "</strong> • <span style=\"color:#b45309;font-weight:700;\">Payment Pending Verification</span> (Ref: " +
+                escapeHtml(sub.paymentRef || "") +
+                ")";
+            const viewSubBtn = document.createElement("a");
+            viewSubBtn.href = "subscription.html";
+            viewSubBtn.className = "contest-btn";
+            viewSubBtn.textContent = "Payment Status";
+            statusActions.appendChild(viewSubBtn);
         } else {
             statusText.innerHTML =
                 "Signed in as <strong>" +
                 escapeHtml(user.name) +
-                "</strong> • No active contest pass (<a href=\"subscription.html\">Unlock 30-MCQ Contests for ₹29/month</a>)";
+                "</strong> • No active contest pass (<a href=\"subscription.html\">Pay ₹29/month to unlock 30-MCQ Contests</a>)";
             const upgradeBtn = document.createElement("a");
             upgradeBtn.href = "subscription.html";
             upgradeBtn.className = "contest-btn";
-            upgradeBtn.textContent = "Subscribe ₹29/mo";
+            upgradeBtn.textContent = "Pay ₹29/mo";
             statusActions.appendChild(upgradeBtn);
         }
 
@@ -293,15 +332,16 @@ window.PCStudiesAuth = PCStudiesAuth;
     function handleContestAccess(subj) {
         const user = PCStudiesAuth.getCurrentUser();
         if (!user) {
-            alert("Login required: Every student must sign in before subscribing and joining the 30-MCQ Contest.");
+            alert("Login required: Every student must sign in before paying for the 30-MCQ Contest Pass.");
             window.location.href = "student-login.html?next=subscription.html";
             return;
         }
         const sub = PCStudiesAuth.getSubscription(user.email);
         if (!sub || !sub.active) {
-            alert(
-                "Subscription required for the 30-MCQ Contest!\n\nRegular Price: ₹99/month\nLimited Offer Price: ₹29 for 1 month.\n\nClick OK to go to the Subscription page."
-            );
+            const msg = sub && sub.status === "pending_verification"
+                ? "Your payment (Ref: " + sub.paymentRef + ") is awaiting verification.\n\nThe 30-MCQ Contest will unlock only after your ₹29 payment is verified."
+                : "Payment required for the 30-MCQ Contest!\n\nRegular Price: ₹99/month\nLimited Offer Price: ₹29 for 1 month.\n\nComplete payment on the Subscription page to unlock.";
+            alert(msg);
             window.location.href = "subscription.html";
             return;
         }
@@ -309,6 +349,15 @@ window.PCStudiesAuth = PCStudiesAuth;
     }
 
     async function launchTest(subj, mode) {
+        if (mode === "contest") {
+            const user = PCStudiesAuth.getCurrentUser();
+            const sub = user ? PCStudiesAuth.getSubscription(user.email) : null;
+            if (!user || !sub || !sub.active || sub.paymentVerified !== true) {
+                alert("Payment verification required before opening the 30-MCQ Contest.");
+                window.location.href = "subscription.html";
+                return;
+            }
+        }
         try {
             const resp = await fetch(subj.dataUrl, { cache: "no-store" });
             if (!resp.ok) throw new Error("Could not load questions.");

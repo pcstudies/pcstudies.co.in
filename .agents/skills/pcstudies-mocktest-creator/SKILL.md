@@ -22,5 +22,9 @@ Use this runbook whenever adding a new subject, updating questions, or refreshin
      - `"explanation"`: concise factual explanation shown on result review
 3. **Catalog Registration (`data/mocktests.json`)**:
    - Register the subject in `subjects` with matching `exams` tags (`TSPSC`, `APPSC`, `UPSC`, `SSC`, `Banking`), `freeCount: 20`, `contestCount: 30`, and `dataUrl`.
-4. **Verification**:
+4. **Result Review Color Standard (Applies to All Current & Future Mock Tests)**:
+   - Correct answers must render in **green** (`#15803d`, CSS class `.ans-correct` and `.review-card.is-correct` with `#f0fdf4` tint).
+   - Wrong or unattempted answers must render in **red** (`#b42318`, CSS class `.ans-wrong` and `.review-card.is-wrong` with `#fef2f2` tint).
+   - Always keep the shared renderer in `mocktests.js` and styles in `style.css` so every new subject bank automatically inherits this pattern.
+5. **Verification**:
    - Run `powershell -ExecutionPolicy Bypass -File ".agents/skills/pcstudies-publisher/scripts/verify-site.ps1"` to confirm valid JSON, exact 20/30 MCQ counts, and zero broken links.

@@ -566,28 +566,35 @@ window.PCStudiesAuth = PCStudiesAuth;
                 "%)</h3>" +
                 "<p style=\"margin:8px 0 18px;color:#475569;\">Attempted: " +
                 attempted +
-                " • Correct: " +
+                " • <span class=\"ans-correct\">Correct: " +
                 correct +
-                " • Incorrect/Skipped: " +
+                "</span> • <span class=\"ans-wrong\">Incorrect/Skipped: " +
                 (questions.length - correct) +
-                "</p>";
+                "</span></p>";
 
             questions.forEach(function (q, idx) {
-                const isRight = answers[idx] === q.answer;
+                const isAttempted = answers[idx] !== null;
+                const isRight = isAttempted && answers[idx] === q.answer;
                 const card = document.createElement("div");
                 card.className = "review-card " + (isRight ? "is-correct" : "is-wrong");
-                const userAns =
-                    answers[idx] !== null ? q.options[answers[idx]] : "Not Attempted";
+                const userAns = isAttempted ? q.options[answers[idx]] : "Not Attempted";
+                const userAnsClass = isRight ? "ans-correct" : "ans-wrong";
+                const badgeText = isRight ? "✓ Correct" : (isAttempted ? "✗ Wrong" : "✗ Not Attempted");
                 const corrAns = q.options[q.answer];
                 card.innerHTML =
+                    "<div class=\"review-header\">" +
                     "<p><strong>Q" +
                     (idx + 1) +
                     ". " +
                     escapeHtml(q.q) +
                     "</strong></p>" +
-                    "<p style=\"margin:6px 0;\">Your Answer: <strong>" +
+                    "<span class=\"review-badge " + userAnsClass + "\">" + badgeText + "</span>" +
+                    "</div>" +
+                    "<p style=\"margin:8px 0;\">Your Answer: <strong class=\"" +
+                    userAnsClass +
+                    "\">" +
                     escapeHtml(userAns) +
-                    "</strong> | Correct Answer: <strong style=\"color:#15803d;\">" +
+                    "</strong> | Correct Answer: <strong class=\"ans-correct\">" +
                     escapeHtml(corrAns) +
                     "</strong></p>" +
                     "<p style=\"font-size:14px;color:#475569;\"><em>Explanation:</em> " +

@@ -1585,10 +1585,48 @@ footer h2,
 
 .review-card.is-correct {
     border-left: 4px solid #15803d;
+    background: #f0fdf4;
 }
 
 .review-card.is-wrong {
     border-left: 4px solid #b42318;
+    background: #fef2f2;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.review-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.review-badge.ans-correct {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.review-badge.ans-wrong {
+    background: #fee2e2;
+    color: #b42318;
+}
+
+.ans-correct {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.ans-wrong {
+    color: #b42318;
+    font-weight: 700;
 }
 
 /* Subscription Pricing Card */

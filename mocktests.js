@@ -10,7 +10,7 @@ const PCSTUDIES_SUBSCRIPTION_CONFIG = {
     // Set your live Razorpay Payment Link URL (e.g., https://rzp.io/l/your-link) when ready:
     razorpayPaymentLink: "",
     // Optional: Add your UPI ID (e.g., yourname@upi) for manual UPI payment + verification:
-    upiId: "",
+    upiId: "prashanth224@ybl",
     upiPayeeName: "PCStudies"
 };
 

@@ -73,7 +73,8 @@
                     Login &amp; Pay ₹29/month
                 </button>
                 <div id="paymentVerifyBox" hidden style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);display:grid;gap:10px;">
-                    <p style="font-size:14px;font-weight:700;color:var(--navy);margin:0;">Already paid ₹29? Submit Payment Reference</p>
+                    <p style="font-size:14px;font-weight:700;color:var(--navy);margin:0;">UPI Payment Details</p>
+                    <p id="upiDetailsText" style="font-size:13px;color:var(--text-muted);margin:0;">Pay <strong>₹29</strong> to UPI ID: <strong id="upiIdDisplay"></strong> (PhonePe / GPay / Paytm / BHIM).</p>
                     <p style="font-size:13px;color:var(--text-muted);margin:0;">Your 30-MCQ Contest Pass unlocks only after your payment ID / UTR is verified.</p>
                     <input type="text" id="paymentRefInput" placeholder="Enter Razorpay Payment ID or UPI UTR" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;">
                     <button type="button" id="submitPaymentRefBtn" class="download-btn" style="border:none;cursor:pointer;">Submit for Verification</button>
@@ -98,8 +99,13 @@
             const subBtn = document.getElementById("subscribeOfferBtn");
             const subMsg = document.getElementById("subActionMsg");
             const verifyBox = document.getElementById("paymentVerifyBox");
+            const upiIdDisplay = document.getElementById("upiIdDisplay");
             const paymentRefInput = document.getElementById("paymentRefInput");
             const submitRefBtn = document.getElementById("submitPaymentRefBtn");
+
+            if (upiIdDisplay && typeof PCSTUDIES_SUBSCRIPTION_CONFIG !== "undefined") {
+                upiIdDisplay.textContent = (PCSTUDIES_SUBSCRIPTION_CONFIG.upiId || "").trim();
+            }
 
             function escapeHtml(str) {
                 return String(str)

@@ -91,7 +91,7 @@ const courses = {
         title: "Classes 6–8 Foundation",
         description: "Build strong fundamentals in Mathematics, Science, English, and Coding.",
         materials: [
-            { label: "PCStudies Library Index (PDF)", href: "PCStudies/materials/pdfs/00_PCStudies_Library_Index.pdf" },
+            { label: "PCStudies Library Index (PDF)", href: "materials/pdfs/00_PCStudies_Library_Index.pdf" },
             { label: "HTML & CSS Beginner Web Guide", href: "articles/html-css-responsive-web-design.html" },
             { label: "Python Basics for Beginners", href: "articles/python-basics-for-beginners.html" }
         ]
@@ -100,9 +100,9 @@ const courses = {
         title: "Classes 9–10 SSC & Board Prep",
         description: "Prepare for Class 10 board examinations with structured notes and formula sheets.",
         materials: [
-            { label: "Class 10 SSC Mathematics Notes (PDF)", href: "PCStudies/materials/pdfs/Class-10-SSC-Mathematics-Notes.pdf" },
-            { label: "Class 10 SSC Science Notes (PDF)", href: "PCStudies/materials/pdfs/Class-10-SSC-Science-Notes.pdf" },
-            { label: "Class 10 Science Clear Formula Reference (PDF)", href: "PCStudies/materials/pdfs/PCStudies-Class-10-Science-Clear-Formula-Reference.pdf" },
+            { label: "Class 10 SSC Mathematics Notes (PDF)", href: "materials/pdfs/Class-10-SSC-Mathematics-Notes.pdf" },
+            { label: "Class 10 SSC Science Notes (PDF)", href: "materials/pdfs/Class-10-SSC-Science-Notes.pdf" },
+            { label: "Class 10 Science Clear Formula Reference (PDF)", href: "materials/pdfs/PCStudies-Class-10-Science-Clear-Formula-Reference.pdf" },
             { label: "Quadratic Equations Complete Guide", href: "articles/class-10-mathematics-quadratic-equations.html" }
         ]
     },
@@ -112,7 +112,7 @@ const courses = {
         materials: [
             { label: "C Programming Fundamentals & Pointers", href: "articles/c-programming-fundamentals-pointers.html" },
             { label: "Python Basics for Beginners", href: "articles/python-basics-for-beginners.html" },
-            { label: "General Science Notes (PDF)", href: "PCStudies/materials/pdfs/05_General_Science.pdf" }
+            { label: "General Science Notes (PDF)", href: "materials/pdfs/05_General_Science.pdf" }
         ]
     },
     college: {
@@ -129,8 +129,8 @@ const courses = {
         title: "TSPSC / APPSC State Exams",
         description: "Comprehensive General Studies, Telangana & AP GK, and Polity preparation.",
         materials: [
-            { label: "01 Indian Polity (PDF)", href: "PCStudies/materials/pdfs/01_Indian_Polity.pdf" },
-            { label: "06 Telangana & AP GK (PDF)", href: "PCStudies/materials/pdfs/06_Telangana_AP_GK.pdf" },
+            { label: "01 Indian Polity (PDF)", href: "materials/pdfs/01_Indian_Polity.pdf" },
+            { label: "06 Telangana & AP GK (PDF)", href: "materials/pdfs/06_Telangana_AP_GK.pdf" },
             { label: "Fundamental Rights Exam Guide", href: "articles/indian-polity-fundamental-rights-guide.html" }
         ]
     },
@@ -138,19 +138,19 @@ const courses = {
         title: "UPSC Civil Services",
         description: "Structured preparation across Indian Polity, History, Geography, Economy, and Environment.",
         materials: [
-            { label: "01 Indian Polity (PDF)", href: "PCStudies/materials/pdfs/01_Indian_Polity.pdf" },
-            { label: "02 Indian History (PDF)", href: "PCStudies/materials/pdfs/02_Indian_History.pdf" },
-            { label: "03 Indian Geography (PDF)", href: "PCStudies/materials/pdfs/03_Indian_Geography.pdf" },
-            { label: "04 Indian Economy (PDF)", href: "PCStudies/materials/pdfs/04_Indian_Economy.pdf" },
-            { label: "08 Environment & Current Affairs (PDF)", href: "PCStudies/materials/pdfs/08_Environment_Disaster_Current_Affairs_Guide.pdf" }
+            { label: "01 Indian Polity (PDF)", href: "materials/pdfs/01_Indian_Polity.pdf" },
+            { label: "02 Indian History (PDF)", href: "materials/pdfs/02_Indian_History.pdf" },
+            { label: "03 Indian Geography (PDF)", href: "materials/pdfs/03_Indian_Geography.pdf" },
+            { label: "04 Indian Economy (PDF)", href: "materials/pdfs/04_Indian_Economy.pdf" },
+            { label: "08 Environment & Current Affairs (PDF)", href: "materials/pdfs/08_Environment_Disaster_Current_Affairs_Guide.pdf" }
         ]
     },
     ssc: {
         title: "SSC / Railway / Banking",
         description: "Sharpen Quantitative Aptitude, General Awareness, and Reasoning speed.",
         materials: [
-            { label: "07 General Studies & Aptitude (PDF)", href: "PCStudies/materials/pdfs/07_General_Studies_Aptitude.pdf" },
-            { label: "05 General Science (PDF)", href: "PCStudies/materials/pdfs/05_General_Science.pdf" },
+            { label: "07 General Studies & Aptitude (PDF)", href: "materials/pdfs/07_General_Studies_Aptitude.pdf" },
+            { label: "05 General Science (PDF)", href: "materials/pdfs/05_General_Science.pdf" },
             { label: "Quadratic Equations Quick Methods", href: "articles/class-10-mathematics-quadratic-equations.html" }
         ]
     },
@@ -158,16 +158,16 @@ const courses = {
         title: "NEET / JEE Preparation",
         description: "Concept revision, formula sheets, and science problem-solving guides.",
         materials: [
-            { label: "Science Formula Reference (PDF)", href: "PCStudies/materials/pdfs/PCStudies-Class-10-Science-Clear-Formula-Reference.pdf" },
-            { label: "General Science Concept Notes (PDF)", href: "PCStudies/materials/pdfs/05_General_Science.pdf" }
+            { label: "Science Formula Reference (PDF)", href: "materials/pdfs/PCStudies-Class-10-Science-Clear-Formula-Reference.pdf" },
+            { label: "General Science Concept Notes (PDF)", href: "materials/pdfs/05_General_Science.pdf" }
         ]
     },
     defence: {
         title: "Police / Defence Recruitment",
         description: "GK, Aptitude, and General Studies essentials for recruitment tests.",
         materials: [
-            { label: "06 Telangana & AP GK (PDF)", href: "PCStudies/materials/pdfs/06_Telangana_AP_GK.pdf" },
-            { label: "07 General Studies & Aptitude (PDF)", href: "PCStudies/materials/pdfs/07_General_Studies_Aptitude.pdf" }
+            { label: "06 Telangana & AP GK (PDF)", href: "materials/pdfs/06_Telangana_AP_GK.pdf" },
+            { label: "07 General Studies & Aptitude (PDF)", href: "materials/pdfs/07_General_Studies_Aptitude.pdf" }
         ]
     }
 };
@@ -250,17 +250,26 @@ document.addEventListener("click", async function (event) {
     if (!href || href.startsWith("blob:") || !href.toLowerCase().includes(".pdf")) return;
 
     // On HTTP/HTTPS servers, fetch as Blob so browsers always save the PDF instead of opening inline.
+    // Falls back to root /<filename>.pdf if materials/pdfs/ is not yet uploaded.
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
         event.preventDefault();
         const fileName = link.getAttribute("download") || href.split("/").pop() || "material.pdf";
-        try {
-            const response = await fetch(href);
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            const blob = await response.blob();
-            triggerBlobDownload(blob, fileName);
-        } catch (err) {
-            window.open(href, "_blank", "noopener,noreferrer");
+        const candidates = [href];
+        if (!href.startsWith("/") && href.includes("/")) {
+            candidates.push("/" + href.split("/").pop());
         }
+        for (const url of candidates) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) continue;
+                const blob = await response.blob();
+                triggerBlobDownload(blob, fileName);
+                return;
+            } catch (err) {
+                // Try next candidate
+            }
+        }
+        window.open(href, "_blank", "noopener,noreferrer");
     }
 });
 
@@ -663,7 +672,7 @@ if (materialForm) {
             await PCStudiesMaterialDB.add(record);
             await renderAdminSavedMaterials();
             message.textContent =
-                "PDF saved! It is now downloadable here and in Study Materials (materials.html). Copy the PDF into PCStudies/materials/pdfs/ for permanent hosting.";
+                "PDF saved! It is now downloadable here and in Study Materials (materials.html). Copy the PDF into materials/pdfs/ for permanent hosting.";
             materialForm.reset();
         } catch (err) {
             message.textContent = "Could not save PDF in browser storage: " + err.message;

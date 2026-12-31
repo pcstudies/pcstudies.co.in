@@ -43,6 +43,36 @@ if (-not (Test-Path $sitemapPath)) {
     }
 }
 
+# 2b. Validate data/mocktests.json & subject MCQ banks
+$mockIndexPath = Join-Path $Root "data\mocktests.json"
+if (Test-Path $mockIndexPath) {
+    try {
+        $mockIndex = Get-Content $mockIndexPath -Raw | ConvertFrom-Json
+        foreach ($subj in $mockIndex.subjects) {
+            $bankPath = Join-Path $Root ($subj.dataUrl -replace '/', '\')
+            if (-not (Test-Path $bankPath)) {
+                $errors.Add("Missing mocktest bank: $($subj.dataUrl)")
+                continue
+            }
+            $bank = Get-Content $bankPath -Raw | ConvertFrom-Json
+            if ($bank.freeQuestions.Count -ne $subj.freeCount) {
+                $errors.Add("$($subj.id): expected $($subj.freeCount) freeQuestions, found $($bank.freeQuestions.Count)")
+            }
+            if ($bank.contestQuestions.Count -ne $subj.contestCount) {
+                $errors.Add("$($subj.id): expected $($subj.contestCount) contestQuestions, found $($bank.contestQuestions.Count)")
+            }
+            foreach ($q in @($bank.freeQuestions) + @($bank.contestQuestions)) {
+                if ($q.options.Count -ne 4 -or $q.answer -lt 0 -or $q.answer -gt 3) {
+                    $errors.Add("$($subj.id): invalid MCQ options/answer for '$($q.q)'")
+                }
+            }
+        }
+        Write-Host "Validated $($mockIndex.subjects.Count) subject mocktest banks in data/mocktests.json."
+    } catch {
+        $errors.Add("Invalid JSON in mocktests: $($_.Exception.Message)")
+    }
+}
+
 # 3. Validate all local href/src references in HTML files
 $htmlFiles = Get-ChildItem -Path $Root -Filter *.html -Recurse
 $attrRegex = '(?:href|src)\s*=\s*"([^"]+)"'

@@ -9,7 +9,7 @@ description: >-
 
 # PCStudies Daily Content Publisher
 
-Follow this runbook whenever creating and publishing new content for the **PCStudies** website (`c:\Users\chity\OneDrive\Desktop\pcstudies website`).
+Follow this runbook whenever creating and publishing new content for the **PCStudies** website (`c:\Users\chity\OneDrive\Desktop\PCStudies`).
 
 ## Publishing Workflow
 
